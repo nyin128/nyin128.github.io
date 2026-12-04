@@ -1,0 +1,1302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>淫乱大杂_视频平台频道导航_创作者社区与内容分类</title>
+<meta name="description" content="淫乱大杂是面向成年观众的多元视频频道导航与内容分类平台，提供创作者专区、频道索引、类型标签、社区动态与观看指南，适合寻找细分内容方向的用户参考。">
+<meta name="keywords" content="视频频道导航,创作者社区,内容分类索引,多元视频专区,观看指南">
+<style>
+:root{
+  --bg:#0d0b14;
+  --bg-2:#141020;
+  --panel:#1b1628;
+  --panel-2:#221b33;
+  --line:#332a48;
+  --line-soft:#2a2338;
+  --text:#eae6f5;
+  --muted:#a99fc4;
+  --muted-2:#7d7398;
+  --brand:#b06bff;
+  --brand-2:#ff5c9d;
+  --accent:#33e0c8;
+  --gold:#ffc861;
+  --radius:14px;
+  --radius-s:9px;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --max:1320px;
+  --header-h:62px;
+  --notice-h:38px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:radial-gradient(1200px 600px at 15% -10%,rgba(176,107,255,.18),transparent 60%),
+             radial-gradient(900px 500px at 90% 0%,rgba(255,92,157,.12),transparent 55%),
+             var(--bg);
+  color:var(--text);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:15px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{line-height:1.35;margin:0}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* ============ 吸顶公告条 ============ */
+.notice-bar{
+  position:sticky;top:0;z-index:60;
+  height:var(--notice-h);
+  display:flex;align-items:center;gap:10px;
+  padding:0 18px;
+  background:linear-gradient(90deg,#2a1740,#3a1c46 60%,#20102f);
+  border-bottom:1px solid var(--line);
+  font-size:12.5px;
+  color:#e8dcff;
+  overflow:hidden;
+}
+.notice-bar .dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--accent);flex:none;
+  box-shadow:0 0 0 3px rgba(51,224,200,.18);
+  animation:pulse 2.4s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.notice-bar .nlabel{
+  flex:none;font-weight:700;color:var(--gold);letter-spacing:.5px;
+}
+.notice-bar .ntext{
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.notice-bar .ntext b{color:#fff;font-weight:600}
+
+/* ============ 吸顶页头 ============ */
+.site-header{
+  position:sticky;top:var(--notice-h);z-index:55;
+  height:var(--header-h);
+  background:rgba(16,12,25,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:var(--max);margin:0 auto;height:100%;
+  display:flex;align-items:center;gap:22px;
+  padding:0 20px;
+}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand-mark{width:34px;height:34px;flex:none}
+.brand-text{
+  font-size:18px;font-weight:800;letter-spacing:1px;
+  background:linear-gradient(95deg,var(--brand),var(--brand-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  white-space:nowrap;
+}
+.main-nav{display:flex;align-items:center;gap:4px;flex:1;overflow:hidden}
+.main-nav a{
+  padding:7px 11px;border-radius:8px;font-size:13.5px;color:var(--muted);
+  white-space:nowrap;transition:.18s;
+}
+.main-nav a:hover{color:#fff;background:rgba(176,107,255,.14)}
+.header-actions{display:flex;align-items:center;gap:10px;flex:none}
+.search-wrap{position:relative}
+.search-wrap input{
+  width:190px;padding:7px 12px 7px 32px;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:20px;color:var(--text);font-size:13px;
+  transition:.2s;
+}
+.search-wrap input::placeholder{color:var(--muted-2)}
+.search-wrap input:focus{border-color:var(--brand);outline:none;width:220px}
+.search-icon{
+  position:absolute;left:11px;top:50%;transform:translateY(-50%);
+  width:14px;height:14px;color:var(--muted-2);pointer-events:none;
+}
+.btn-join{
+  padding:7px 16px;border-radius:20px;font-size:13px;font-weight:600;
+  background:linear-gradient(95deg,var(--brand),var(--brand-2));
+  color:#fff;border:none;white-space:nowrap;transition:.2s;
+}
+.btn-join:hover{filter:brightness(1.12);box-shadow:0 4px 16px rgba(176,107,255,.4)}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+
+/* ============ 首屏 ============ */
+.hero{
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--line);
+}
+.hero-inner{
+  max-width:var(--max);margin:0 auto;padding:54px 20px 46px;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;
+  position:relative;z-index:2;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;letter-spacing:2px;color:var(--accent);
+  text-transform:uppercase;margin-bottom:16px;
+  border:1px solid rgba(51,224,200,.35);
+  padding:4px 12px;border-radius:20px;
+  background:rgba(51,224,200,.07);
+}
+.hero h1{
+  font-size:clamp(34px,4.6vw,54px);
+  font-weight:900;letter-spacing:2px;
+  background:linear-gradient(100deg,#fff 10%,var(--brand) 55%,var(--brand-2) 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  margin-bottom:18px;
+}
+.hero-lead{
+  font-size:15.5px;color:var(--muted);max-width:560px;line-height:1.85;
+  margin-bottom:26px;
+}
+.hero-lead strong{color:var(--text);font-weight:600}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.btn-primary{
+  padding:11px 26px;border-radius:10px;font-weight:700;font-size:14.5px;
+  background:linear-gradient(95deg,var(--brand),var(--brand-2));
+  color:#fff;border:none;box-shadow:0 8px 22px rgba(176,107,255,.32);transition:.2s;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(176,107,255,.46)}
+.btn-ghost{
+  padding:11px 24px;border-radius:10px;font-weight:600;font-size:14.5px;
+  background:transparent;color:var(--text);border:1px solid var(--line);transition:.2s;
+}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+.hero-stats{display:flex;gap:30px;flex-wrap:wrap}
+.hero-stat b{display:block;font-size:22px;font-weight:800;color:var(--text);line-height:1.2}
+.hero-stat span{font-size:12px;color:var(--muted-2);letter-spacing:.5px}
+
+.hero-visual{position:relative;height:340px}
+.hv-orb{
+  position:absolute;border-radius:50%;filter:blur(2px);
+}
+.hv-orb.o1{width:200px;height:200px;top:6%;right:8%;
+  background:radial-gradient(circle at 35% 30%,rgba(176,107,255,.65),rgba(176,107,255,0) 70%);
+  animation:float 9s ease-in-out infinite;}
+.hv-orb.o2{width:150px;height:150px;bottom:8%;left:4%;
+  background:radial-gradient(circle at 60% 40%,rgba(255,92,157,.55),rgba(255,92,157,0) 70%);
+  animation:float 11s ease-in-out infinite reverse;}
+.hv-orb.o3{width:90px;height:90px;top:44%;left:38%;
+  background:radial-gradient(circle at 50% 50%,rgba(51,224,200,.5),rgba(51,224,200,0) 70%);
+  animation:float 7s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(12px,-18px)}}
+.hv-card{
+  position:absolute;background:rgba(27,22,40,.82);
+  border:1px solid var(--line);border-radius:12px;
+  backdrop-filter:blur(6px);box-shadow:var(--shadow);
+  padding:12px 14px;
+}
+.hv-card.c1{top:12%;left:6%;width:190px;transform:rotate(-3deg)}
+.hv-card.c2{top:40%;right:2%;width:210px;transform:rotate(2.5deg)}
+.hv-card.c3{bottom:6%;left:22%;width:200px;transform:rotate(-1.5deg)}
+.hv-card .tag{font-size:10.5px;color:var(--accent);letter-spacing:1px;margin-bottom:4px}
+.hv-card .t{font-size:13.5px;font-weight:700;color:#fff;margin-bottom:2px}
+.hv-card .m{font-size:11.5px;color:var(--muted-2)}
+.hv-bar{height:4px;border-radius:2px;background:var(--line-soft);margin-top:8px;overflow:hidden}
+.hv-bar i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+
+/* ============ 主布局：三栏门户 ============ */
+.layout{
+  max-width:var(--max);margin:0 auto;padding:34px 20px 60px;
+  display:grid;grid-template-columns:176px minmax(0,1fr) 250px;gap:26px;
+  align-items:start;
+}
+.col-left{position:sticky;top:calc(var(--notice-h) + var(--header-h) + 18px)}
+.col-right{position:sticky;top:calc(var(--notice-h) + var(--header-h) + 18px)}
+
+/* 频道索引左栏 */
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);padding:14px;
+}
+.panel-title{
+  font-size:11px;letter-spacing:2px;color:var(--muted-2);
+  text-transform:uppercase;margin-bottom:10px;font-weight:700;
+}
+.channel-list{display:flex;flex-direction:column;gap:2px}
+.channel-list a{
+  display:flex;align-items:center;gap:9px;
+  padding:8px 10px;border-radius:8px;font-size:13.5px;color:var(--muted);
+  transition:.16s;
+}
+.channel-list a:hover{background:var(--panel-2);color:#fff}
+.channel-list a .ch-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--brand);flex:none;opacity:.7;
+}
+.channel-list a:nth-child(2n) .ch-dot{background:var(--brand-2)}
+.channel-list a:nth-child(3n) .ch-dot{background:var(--accent)}
+.channel-list a .ch-count{
+  margin-left:auto;font-size:11px;color:var(--muted-2);
+  background:rgba(255,255,255,.04);padding:1px 6px;border-radius:8px;
+}
+
+/* 版块通用 */
+.section{margin-bottom:40px;scroll-margin-top:calc(var(--notice-h) + var(--header-h) + 16px)}
+.section:last-child{margin-bottom:0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:16px}
+.sec-head h2{
+  font-size:20px;font-weight:800;letter-spacing:.5px;
+  display:flex;align-items:center;gap:10px;
+}
+.sec-head h2::before{
+  content:"";width:4px;height:20px;border-radius:2px;
+  background:linear-gradient(180deg,var(--brand),var(--brand-2));
+}
+.sec-head .sec-sub{font-size:12.5px;color:var(--muted-2)}
+.sec-more{font-size:12.5px;color:var(--brand);white-space:nowrap}
+.sec-more:hover{text-decoration:underline}
+
+/* 领域概览 */
+.overview{
+  background:linear-gradient(135deg,var(--panel),var(--bg-2));
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;position:relative;overflow:hidden;
+}
+.overview::after{
+  content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;
+  border-radius:50%;background:radial-gradient(circle,rgba(176,107,255,.16),transparent 70%);
+}
+.overview p{color:var(--muted);font-size:14px;line-height:1.9;margin-bottom:12px;position:relative;z-index:1}
+.overview p:last-child{margin-bottom:0}
+.overview strong{color:var(--text);font-weight:600}
+.overview .kw{color:var(--brand);font-weight:600}
+
+/* 精选卡片 */
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:.22s;display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-4px);border-color:rgba(176,107,255,.55);box-shadow:var(--shadow)}
+.card-cover{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--bg-2)}
+.card-cover img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.card:hover .card-cover img{transform:scale(1.06)}
+.card-badge{
+  position:absolute;top:9px;left:9px;font-size:10.5px;font-weight:700;
+  padding:3px 9px;border-radius:12px;letter-spacing:.5px;
+  background:rgba(13,11,20,.78);border:1px solid var(--line);color:var(--accent);
+  backdrop-filter:blur(4px);
+}
+.card-body{padding:13px 14px 15px;flex:1;display:flex;flex-direction:column}
+.card-body h3{font-size:14.5px;font-weight:700;margin-bottom:6px;color:#fff}
+.card-body .desc{font-size:12.5px;color:var(--muted);line-height:1.7;flex:1;margin-bottom:10px}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.tag-pill{
+  font-size:11px;padding:2px 8px;border-radius:10px;
+  background:rgba(176,107,255,.1);color:#c9a7ff;border:1px solid rgba(176,107,255,.2);
+}
+.tag-pill.alt{background:rgba(255,92,157,.1);color:#ffa6c6;border-color:rgba(255,92,157,.22)}
+.tag-pill.teal{background:rgba(51,224,200,.1);color:#7ff0e2;border-color:rgba(51,224,200,.22)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--muted-2)}
+.card-foot .heat{color:var(--gold);font-weight:600}
+
+/* 最新更新列表 */
+.update-list{display:flex;flex-direction:column;gap:0}
+.update-item{
+  display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;
+  padding:12px 4px;border-bottom:1px dashed var(--line-soft);transition:.16s;
+}
+.update-item:last-child{border-bottom:none}
+.update-item:hover{background:rgba(255,255,255,.02);border-radius:8px}
+.u-time{font-size:11.5px;color:var(--accent);font-weight:600;letter-spacing:.3px;text-align:center;
+  background:rgba(51,224,200,.08);border-radius:6px;padding:3px 0}
+.u-name{font-size:13.5px;font-weight:600;color:#fff;margin-bottom:2px}
+.u-name span{font-size:11px;color:var(--muted-2);font-weight:400;margin-left:6px}
+.u-desc{font-size:12.5px;color:var(--muted);line-height:1.6}
+.u-tag{font-size:11px;color:var(--muted-2);white-space:nowrap}
+
+/* 分类入口 */
+.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cat-item{
+  display:flex;flex-direction:column;gap:6px;
+  padding:16px 14px;border-radius:var(--radius-s);
+  background:var(--panel);border:1px solid var(--line);transition:.2s;
+}
+.cat-item:hover{border-color:var(--brand);background:var(--panel-2);transform:translateY(-2px)}
+.cat-item .cat-icon{font-size:18px;line-height:1}
+.cat-item b{font-size:13.5px;color:#fff;font-weight:700}
+.cat-item span{font-size:11.5px;color:var(--muted-2);line-height:1.5}
+.cat-item .cat-n{font-size:11px;color:var(--brand);font-weight:600}
+
+/* 深度解析 */
+.deep-read{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 28px;
+}
+.deep-read h3{
+  font-size:16px;font-weight:800;color:#fff;margin:22px 0 10px;
+  padding-left:12px;border-left:3px solid var(--brand);
+}
+.deep-read h3:first-child{margin-top:0}
+.deep-read p{font-size:13.5px;color:var(--muted);line-height:1.9;margin-bottom:10px}
+.deep-read strong{color:var(--text);font-weight:600}
+.deep-read ul{margin:8px 0 4px;padding-left:0;display:flex;flex-direction:column;gap:7px}
+.deep-read li{
+  font-size:13px;color:var(--muted);line-height:1.75;padding-left:20px;position:relative;
+}
+.deep-read li::before{
+  content:"▸";position:absolute;left:4px;color:var(--brand-2);font-size:12px;top:1px;
+}
+.deep-read li b{color:var(--text);font-weight:600}
+
+/* 消费路径 */
+.path-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.step{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-s);
+  padding:18px 16px;position:relative;
+}
+.step .num{
+  width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:14px;color:#fff;margin-bottom:12px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+}
+.step h4{font-size:14px;font-weight:700;margin-bottom:6px;color:#fff}
+.step p{font-size:12.5px;color:var(--muted);line-height:1.72}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:9px}
+.faq-list details{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-s);
+  padding:0 16px;transition:.2s;
+}
+.faq-list details[open]{border-color:rgba(176,107,255,.5);background:var(--panel-2)}
+.faq-list summary{
+  list-style:none;cursor:pointer;padding:13px 0;
+  font-size:13.5px;font-weight:600;color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{
+  content:"+";font-size:18px;color:var(--brand);font-weight:400;transition:.2s;flex:none;
+}
+.faq-list details[open] summary::after{content:"−";color:var(--brand-2)}
+.faq-list .faq-a{
+  font-size:13px;color:var(--muted);line-height:1.8;padding:0 0 14px;border-top:1px solid var(--line-soft);
+  padding-top:12px;
+}
+
+/* 评论 */
+.comment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.comment{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-s);
+  padding:13px 15px;display:flex;gap:11px;transition:.18s;
+}
+.comment:hover{border-color:var(--line-soft);background:var(--panel-2)}
+.avatar{
+  width:32px;height:32px;border-radius:50%;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:12.5px;color:#fff;
+}
+.comment .c-body{min-width:0}
+.comment .c-name{font-size:12.5px;font-weight:700;color:#fff;margin-bottom:3px;display:flex;align-items:center;gap:6px}
+.comment .c-name .c-time{font-size:10.5px;color:var(--muted-2);font-weight:400}
+.comment .c-text{font-size:12.5px;color:var(--muted);line-height:1.65}
+
+/* 相关资讯 */
+.news-list{display:flex;flex-direction:column;gap:12px}
+.news-item{
+  display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-s);
+  overflow:hidden;transition:.2s;
+}
+.news-item:hover{border-color:rgba(176,107,255,.45)}
+.news-item img{width:130px;height:100%;min-height:88px;object-fit:cover}
+.news-item .n-body{padding:11px 14px 11px 0}
+.news-item h4{font-size:13.5px;font-weight:700;color:#fff;margin-bottom:5px;line-height:1.5}
+.news-item .n-date{font-size:11px;color:var(--accent);margin-bottom:4px}
+.news-item p{font-size:12px;color:var(--muted);line-height:1.62}
+
+/* 相关推荐标签索引 */
+.tag-index{display:flex;flex-wrap:wrap;gap:9px}
+.tag-index a{
+  font-size:12.5px;padding:7px 15px;border-radius:20px;
+  background:var(--panel);border:1px solid var(--line);color:var(--muted);
+  transition:.18s;
+}
+.tag-index a:hover{border-color:var(--brand);color:#fff;background:rgba(176,107,255,.12)}
+.tag-index a.hot{color:var(--gold);border-color:rgba(255,200,97,.35)}
+
+/* 榜单 */
+.rank-list{display:flex;flex-direction:column;gap:0}
+.rank-item{
+  display:flex;align-items:center;gap:13px;padding:11px 6px;
+  border-bottom:1px solid var(--line-soft);transition:.16s;
+}
+.rank-item:last-child{border-bottom:none}
+.rank-item:hover{background:rgba(255,255,255,.02)}
+.rank-no{
+  width:24px;height:24px;flex:none;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;color:var(--muted-2);
+  background:var(--panel-2);border:1px solid var(--line);
+}
+.rank-item:nth-child(1) .rank-no{background:linear-gradient(135deg,#ffc861,#ff8a3d);color:#241500;border:none}
+.rank-item:nth-child(2) .rank-no{background:linear-gradient(135deg,#d6d6e0,#9a9ab0);color:#1a1a24;border:none}
+.rank-item:nth-child(3) .rank-no{background:linear-gradient(135deg,#e8a87c,#c0703f);color:#2a1504;border:none}
+.rank-item .r-name{font-size:13px;font-weight:600;color:#fff;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank-item .r-type{font-size:10.5px;color:var(--muted-2);white-space:nowrap}
+.rank-item .r-score{font-size:12px;font-weight:700;color:var(--gold);white-space:nowrap}
+
+/* 右栏辅助 */
+.aside-card{margin-bottom:16px}
+.aside-card:last-child{margin-bottom:0}
+.hot-list{display:flex;flex-direction:column;gap:0}
+.hot-item{
+  display:flex;gap:9px;padding:9px 4px;border-bottom:1px solid var(--line-soft);
+  align-items:flex-start;
+}
+.hot-item:last-child{border-bottom:none}
+.hot-item .h-no{
+  font-size:11px;font-weight:800;color:var(--brand);width:16px;flex:none;line-height:1.9;
+}
+.hot-item .h-info{min-width:0}
+.hot-item .h-name{font-size:12.5px;font-weight:600;color:var(--text);line-height:1.5;margin-bottom:2px}
+.hot-item .h-meta{font-size:11px;color:var(--muted-2)}
+.timeline{position:relative;padding-left:16px}
+.timeline::before{
+  content:"";position:absolute;left:4px;top:5px;bottom:5px;width:1px;background:var(--line);
+}
+.tl-item{position:relative;padding-bottom:13px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:"";position:absolute;left:-15px;top:6px;width:7px;height:7px;border-radius:50%;
+  background:var(--brand);box-shadow:0 0 0 3px rgba(176,107,255,.15);
+}
+.tl-item .tl-date{font-size:10.5px;color:var(--accent);font-weight:600;margin-bottom:2px}
+.tl-item .tl-text{font-size:12px;color:var(--muted);line-height:1.55}
+.notice-mini{
+  font-size:12px;color:var(--muted);line-height:1.7;
+  background:rgba(255,200,97,.06);border:1px solid rgba(255,200,97,.2);
+  border-radius:var(--radius-s);padding:11px 13px;
+}
+.notice-mini b{color:var(--gold)}
+
+/* 搜索无结果 */
+.no-result{
+  display:none;padding:30px 16px;text-align:center;
+  color:var(--muted-2);font-size:13.5px;
+  background:var(--panel);border:1px dashed var(--line);border-radius:var(--radius-s);
+}
+.no-result.show{display:block}
+
+/* ============ 页尾 ============ */
+.site-footer{
+  border-top:1px solid var(--line);background:var(--bg-2);
+  margin-top:20px;
+}
+.footer-inner{
+  max-width:var(--max);margin:0 auto;padding:44px 20px 26px;
+}
+.footer-top{
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;
+  padding-bottom:30px;border-bottom:1px solid var(--line-soft);
+}
+.footer-brand .brand-text{font-size:20px;margin-bottom:12px;display:inline-block}
+.footer-brand p{font-size:12.5px;color:var(--muted-2);line-height:1.8;max-width:280px}
+.footer-col h4{font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:12px;letter-spacing:.5px}
+.footer-col ul{display:flex;flex-direction:column;gap:8px}
+.footer-col a{font-size:12.5px;color:var(--muted-2);transition:.16s}
+.footer-col a:hover{color:var(--brand)}
+.footer-bottom{
+  padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:11.5px;color:var(--muted-2);line-height:1.8;
+}
+.footer-bottom .legal{max-width:620px}
+.footer-bottom .legal b{color:var(--muted)}
+
+/* ============ 响应式 ============ */
+@media (max-width:1100px){
+  .layout{grid-template-columns:170px minmax(0,1fr);}
+  .col-right{display:none;}
+  .card-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .hero-inner{grid-template-columns:1fr;gap:30px;}
+  .hero-visual{height:260px;max-width:520px;}
+  .cat-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+  .footer-top{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:1024px){
+  .main-nav{display:none;}
+  .menu-toggle{display:inline-flex;}
+  .main-nav.open{
+    display:flex;position:absolute;top:var(--header-h);left:0;right:0;
+    flex-direction:column;background:var(--bg-2);border-bottom:1px solid var(--line);
+    padding:10px 16px;gap:2px;z-index:54;
+  }
+  .main-nav.open a{padding:10px 12px;width:100%;}
+  .path-steps{grid-template-columns:1fr;}
+}
+@media (max-width:820px){
+  .layout{grid-template-columns:1fr;padding-top:24px;}
+  .col-left{position:static;}
+  .col-left .panel{padding:12px;}
+  .channel-list{flex-direction:row;flex-wrap:wrap;gap:6px;}
+  .channel-list a{padding:6px 12px;border:1px solid var(--line);font-size:12.5px;flex:none;}
+  .channel-list a .ch-count{display:none;}
+  .channel-list a .ch-dot{display:none;}
+  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .comment-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:22px;}
+  .news-item{grid-template-columns:100px minmax(0,1fr);}
+  .news-item img{width:100px;}
+}
+@media (max-width:740px){
+  :root{--header-h:56px;}
+  .header-inner{gap:10px;padding:0 14px;}
+  .search-wrap input{width:120px;}
+  .search-wrap input:focus{width:140px;}
+  .btn-join{padding:6px 12px;font-size:12px;}
+  .brand-text{font-size:16px;}
+  .hero-inner{padding:34px 16px 30px;}
+  .hero h1{font-size:32px;}
+  .hero-visual{height:220px;}
+  .hv-card.c1,.hv-card.c3{display:none;}
+  .hv-card.c2{right:6%;width:180px;}
+  .card-grid{grid-template-columns:1fr;}
+  .deep-read{padding:20px 18px;}
+  .update-item{grid-template-columns:52px minmax(0,1fr);}
+  .u-tag{display:none;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:22px;}
+  .footer-bottom{flex-direction:column;}
+  .section{margin-bottom:32px;}
+  .layout{padding:20px 14px 44px;}
+  .notice-bar{font-size:11.5px;padding:0 12px;}
+  .notice-bar .nlabel{display:none;}
+}
+@media (max-width:400px){
+  .search-wrap{display:none;}
+  .cat-grid{grid-template-columns:1fr;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<!-- 吸顶公告条 -->
+<div class="notice-bar" role="status" aria-live="polite">
+  <span class="dot" aria-hidden="true"></span>
+  <span class="nlabel">频道快讯</span>
+  <span class="ntext">本周新增 <b>12 个创作者专区</b>，<b>「夜谈剪辑室」</b>上线第 4 季，<b>多元类型分类索引</b>扩展至 9 个方向</span>
+</div>
+
+<!-- 吸顶页头 -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="淫乱大杂 首页">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#b06bff"/>
+            <stop offset="1" stop-color="#ff5c9d"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#lg)" opacity=".18"/>
+        <rect x="2" y="2" width="36" height="36" rx="11" fill="none" stroke="url(#lg)" stroke-width="1.6"/>
+        <path d="M14 12 L28 20 L14 28 Z" fill="url(#lg)"/>
+      </svg>
+      <span class="brand-text">淫乱大杂</span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <a href="#overview">领域概览</a>
+      <a href="#featured">精选推荐</a>
+      <a href="#updates">最新动态</a>
+      <a href="#categories">分类入口</a>
+      <a href="#deep">深度解析</a>
+      <a href="#guide">消费路径</a>
+      <a href="#faq">常见问答</a>
+      <a href="#comments">社区评论</a>
+    </nav>
+    <div class="header-actions">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>
+        </svg>
+        <input type="search" id="siteSearch" placeholder="搜索条目、类型、创作者…" aria-label="站内搜索">
+      </div>
+      <button class="btn-join" type="button">加入社区</button>
+      <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- 首屏 -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="hero-eyebrow">多元视频频道 · 创作者社区</span>
+      <h1>淫乱大杂</h1>
+      <p class="hero-lead">
+        一个聚焦<strong>成人向多元视频内容</strong>的频道导航与分类索引，汇集剧情短片、访谈对谈、剪辑实验、声音剧场与创作者幕后。按类型、按创作者、按更新节奏自由筛选，找到你真正想投入时间的那个方向。
+      </p>
+      <div class="hero-cta">
+        <a class="btn-primary" href="#featured">浏览精选条目</a>
+        <a class="btn-ghost" href="#categories">查看分类索引</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>2,860+</b><span>已收录条目</span></div>
+        <div class="hero-stat"><b>9</b><span>内容分类方向</span></div>
+        <div class="hero-stat"><b>340</b><span>活跃创作者</span></div>
+        <div class="hero-stat"><b>日更</b><span>动态更新节奏</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hv-orb o1"></div>
+      <div class="hv-orb o2"></div>
+      <div class="hv-orb o3"></div>
+      <div class="hv-card c1">
+        <div class="tag">本周热播</div>
+        <div class="t">夜谈剪辑室 · 第4季</div>
+        <div class="m">更新至 EP06 · 剪辑实验</div>
+        <div class="hv-bar"><i style="width:78%"></i></div>
+      </div>
+      <div class="hv-card c2">
+        <div class="tag">新晋创作者</div>
+        <div class="t">低语档案 / 声音剧场</div>
+        <div class="m">订阅 12.4k · 评分 9.1</div>
+        <div class="hv-bar"><i style="width:64%"></i></div>
+      </div>
+      <div class="hv-card c3">
+        <div class="tag">分类扩展</div>
+        <div class="t">访谈对谈 · 新增 3 档</div>
+        <div class="m">主持 / 素人对谈 / 幕后</div>
+        <div class="hv-bar"><i style="width:52%"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 主布局：三栏 -->
+<div class="layout">
+
+  <!-- 左栏：频道索引 -->
+  <aside class="col-left" aria-label="频道索引">
+    <div class="panel">
+      <div class="panel-title">频道索引</div>
+      <nav class="channel-list" aria-label="频道分类">
+        <a href="#categories"><span class="ch-dot"></span>剧情短片<span class="ch-count">620</span></a>
+        <a href="#categories"><span class="ch-dot"></span>访谈对谈<span class="ch-count">310</span></a>
+        <a href="#categories"><span class="ch-dot"></span>剪辑实验<span class="ch-count">265</span></a>
+        <a href="#categories"><span class="ch-dot"></span>声音剧场<span class="ch-count">198</span></a>
+        <a href="#categories"><span class="ch-dot"></span>幕后记录<span class="ch-count">174</span></a>
+        <a href="#categories"><span class="ch-dot"></span>素人投稿<span class="ch-count">402</span></a>
+        <a href="#categories"><span class="ch-dot"></span>系列长番<span class="ch-count">156</span></a>
+        <a href="#categories"><span class="ch-dot"></span>类型混剪<span class="ch-count">288</span></a>
+        <a href="#categories"><span class="ch-dot"></span>创作者访谈<span class="ch-count">143</span></a>
+        <a href="#rank"><span class="ch-dot"></span>热门榜单<span class="ch-count">TOP50</span></a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- 中栏主内容 -->
+  <main>
+
+    <!-- 1. 领域概览 -->
+    <section class="section" id="overview">
+      <div class="sec-head">
+        <h2>领域概览</h2>
+        <span class="sec-sub">这个内容方向包含哪些具体分支</span>
+      </div>
+      <div class="overview">
+        <p>
+          <span class="kw">淫乱大杂</span>所指的并非单一类型，而是一组<strong>成人向多元视频内容</strong>的集合入口。从叙事结构看，它包含<strong>剧情短片</strong>（单集 8—25 分钟、有完整起承转合）、<strong>系列长番</strong>（分季更新、人物关系持续推进）与<strong>类型混剪</strong>（把不同来源的片段按主题重新编排）。从表达方式看，又分出<strong>访谈对谈</strong>（主持人与素人、创作者面对面）、<strong>声音剧场</strong>（以旁白和音效推动，画面退居其次）与<strong>幕后记录</strong>（拍摄花絮、创作决策复盘）。
+        </p>
+        <p>
+          当前值得关注的具体方向有三个：一是<strong>「夜谈剪辑室」</strong>这类以剪辑节奏为核心卖点的实验系列，第 4 季已更新至 EP06；二是<strong>「低语档案」</strong>代表的声音剧场，靠环境音与第一人称叙述建立沉浸感，单集 15 分钟左右，适合通勤或睡前；三是<strong>素人投稿专区</strong>，每周固定开放投稿窗口，近 30 天新增 87 条，题材分散但常有意外之作。整体更新节奏偏快，长番按周更、短片按双周更，混剪与投稿则随社区活跃度浮动。
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. 精选内容推荐 -->
+    <section class="section" id="featured">
+      <div class="sec-head">
+        <h2>精选内容推荐</h2>
+        <a class="sec-more" href="#rank">查看热门榜单 →</a>
+      </div>
+      <div class="card-grid" id="featuredGrid">
+        <article class="card">
+          <div class="card-cover">
+            <img src="https://picsum.photos/seed/yinluan-yetan01/400/300" width="400" height="300" loading="lazy" alt="夜谈剪辑室第4季剪辑实验封面">
+            <span class="card-badge">系列长番</span>
+          </div>
+          <div class="card-body">
+            <h3>夜谈剪辑室 · 第 4 季</h3>
+            <p class="desc">以「同一段素材、三种剪法」为核心的实验系列，本季把镜头语言拆到逐帧讲解，EP06 用交叉剪辑重排了时间线。</p>
+            <div class="card-tags">
+              <span class="tag-pill">剪辑实验</span>
+              <span class="tag-pill alt">周更</span>
+              <span class="tag-pill teal">评分 9.2</span>
+            </div>
+            <div class="card-foot"><span>更新至 EP06</span><span class="heat">热度 98.4</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-cover">
+            <img src="https://picsum.photos/seed/diyu-dangan02/400/300" width="400" height="300" loading="lazy" alt="低语档案声音剧场封面">
+            <span class="card-badge">声音剧场</span>
+          </div>
+          <div class="card-body">
+            <h3>低语档案</h3>
+            <p class="desc">第一人称叙述加环境音设计，单集 15 分钟，以「档案编号」串联独立故事。第 12 号《雨夜便利店》被评为本季最佳。</p>
+            <div class="card-tags">
+              <span class="tag-pill teal">沉浸音效</span>
+              <span class="tag-pill">睡前可听</span>
+              <span class="tag-pill alt">评分 9.1</span>
+            </div>
+            <div class="card-foot"><span>全 18 集完结</span><span class="heat">热度 94.7</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-cover">
+            <img src="https://picsum.photos/seed/fangtan-duitan03/400/300" width="400" height="300" loading="lazy" alt="深夜对谈录访谈节目封面">
+            <span class="card-badge">访谈对谈</span>
+          </div>
+          <div class="card-body">
+            <h3>深夜对谈录</h3>
+            <p class="desc">主持人与素人、创作者一对一，不设台本，话题从创作动机聊到生活选择。第 22 期嘉宾是投稿区常客「阿七」。</p>
+            <div class="card-tags">
+              <span class="tag-pill">素人对谈</span>
+              <span class="tag-pill alt">双周更</span>
+              <span class="tag-pill teal">评分 8.8</span>
+            </div>
+            <div class="card-foot"><span>更新至 EP22</span><span class="heat">热度 91.2</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-cover">
+            <img src="https://picsum.photos/seed/hunjian-leixing04/400/300" width="400" height="300" loading="lazy" alt="类型混剪合集封面">
+            <span class="card-badge">类型混剪</span>
+          </div>
+          <div class="card-body">
+            <h3>类型混剪 · 城市夜行</h3>
+            <p class="desc">把 14 部短片的夜景镜头按色调与节奏重排，形成一条从黄昏到凌晨的视觉线。适合第一次接触混剪的观众。</p>
+            <div class="card-tags">
+              <span class="tag-pill alt">城市夜景</span>
+              <span class="tag-pill">节奏剪辑</span>
+              <span class="tag-pill teal">评分 8.5</span>
+            </div>
+            <div class="card-foot"><span>单集 22 分钟</span><span class="heat">热度 88.9</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-cover">
+            <img src="https://picsum.photos/seed/suren-tougao05/400/300" width="400" height="300" loading="lazy" alt="素人投稿精选封面">
+            <span class="card-badge">素人投稿</span>
+          </div>
+          <div class="card-body">
+            <h3>素人投稿精选 · 第 9 期</h3>
+            <p class="desc">本期收录 6 条投稿，题材从合租日常到深夜电台，共同点是都用手机完成拍摄。编辑附有简短点评与改进建议。</p>
+            <div class="card-tags">
+              <span class="tag-pill teal">手机拍摄</span>
+              <span class="tag-pill">新人友好</span>
+              <span class="tag-pill alt">周更</span>
+            </div>
+            <div class="card-foot"><span>6 条投稿</span><span class="heat">热度 86.3</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-cover">
+            <img src="https://picsum.photos/seed/muhou-jilu06/400/300" width="400" height="300" loading="lazy" alt="幕后记录创作复盘封面">
+            <span class="card-badge">幕后记录</span>
+          </div>
+          <div class="card-body">
+            <h3>幕后记录 · 一场短片的诞生</h3>
+            <p class="desc">跟拍「夜谈剪辑室」单集从选题到成片的全过程，包含 3 次推翻重剪的决策现场，对想自己做片的人很实用。</p>
+            <div class="card-tags">
+              <span class="tag-pill">创作复盘</span>
+              <span class="tag-pill alt">纪录片</span>
+              <span class="tag-pill teal">评分 8.7</span>
+            </div>
+            <div class="card-foot"><span>全 6 集</span><span class="heat">热度 84.1</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="no-result" id="featuredNoResult">没有匹配的条目，换个关键词试试，比如「剪辑」「声音」或「访谈」。</div>
+    </section>
+
+    <!-- 3. 最新更新 -->
+    <section class="section" id="updates">
+      <div class="sec-head">
+        <h2>最新更新与动态</h2>
+        <span class="sec-sub">12 月 3 日前后</span>
+      </div>
+      <div class="update-list">
+        <div class="update-item">
+          <span class="u-time">今天</span>
+          <div><div class="u-name">夜谈剪辑室 <span>第 4 季</span></div><div class="u-desc">EP06「交叉剪辑重排时间线」已上线，附 8 分钟幕后解说。</div></div>
+          <span class="u-tag">剪辑实验</span>
+        </div>
+        <div class="update-item">
+          <span class="u-time">今天</span>
+          <div><div class="u-name">素人投稿窗口 <span>第 9 期</span></div><div class="u-desc">本周投稿开放至周日 24:00，主题不限，手机拍摄优先。</div></div>
+          <span class="u-tag">投稿</span>
+        </div>
+        <div class="update-item">
+          <span class="u-time">昨天</span>
+          <div><div class="u-name">深夜对谈录 <span>EP22</span></div><div class="u-desc">嘉宾「阿七」聊素人创作如何面对镜头不适，时长 48 分钟。</div></div>
+          <span class="u-tag">访谈对谈</span>
+        </div>
+        <div class="update-item">
+          <span class="u-time">昨天</span>
+          <div><div class="u-name">低语档案 <span>番外篇</span></div><div class="u-desc">新增第 19 号档案《凌晨三点的洗衣房》，单集 14 分钟。</div></div>
+          <span class="u-tag">声音剧场</span>
+        </div>
+        <div class="update-item">
+          <span class="u-time">2 天前</span>
+          <div><div class="u-name">分类索引扩展 <span>9 个方向</span></div><div class="u-desc">新增「创作者访谈」分类，收录 143 条，支持按更新频率筛选。</div></div>
+          <span class="u-tag">分类</span>
+        </div>
+        <div class="update-item">
+          <span class="u-time">2 天前</span>
+          <div><div class="u-name">类型混剪 · 城市夜行 <span>续篇</span></div><div class="u-desc">续篇「清晨线」上线，补完从凌晨到日出的视觉段落。</div></div>
+          <span class="u-tag">混剪</span>
+        </div>
+        <div class="update-item">
+          <span class="u-time">3 天前</span>
+          <div><div class="u-name">幕后记录 <span>第 6 集</span></div><div class="u-desc">最终集复盘三次重剪的取舍，附完整分镜表下载说明。</div></div>
+          <span class="u-tag">幕后</span>
+        </div>
+        <div class="update-item">
+          <span class="u-time">3 天前</span>
+          <div><div class="u-name">社区规则调整 <span>投稿区</span></div><div class="u-desc">投稿审核周期由 7 天缩短至 4 天，新增二次修改通道。</div></div>
+          <span class="u-tag">规则</span>
+        </div>
+        <div class="update-item">
+          <span class="u-time">4 天前</span>
+          <div><div class="u-name">系列长番 · 合租日常 <span>第 2 季</span></div><div class="u-desc">定档 12 月 12 日，首更两集，人物关系承接第一季结尾。</div></div>
+          <span class="u-tag">长番</span>
+        </div>
+        <div class="update-item">
+          <span class="u-time">5 天前</span>
+          <div><div class="u-name">创作者访谈 <span>新栏目</span></div><div class="u-desc">首期对话「低语档案」主创，聊声音剧场的制作成本与节奏。</div></div>
+          <span class="u-tag">访谈</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 分类入口 -->
+    <section class="section" id="categories">
+      <div class="sec-head">
+        <h2>分类入口</h2>
+        <span class="sec-sub">按类型直接定位</span>
+      </div>
+      <div class="cat-grid">
+        <a class="cat-item" href="#featured">
+          <span class="cat-icon" aria-hidden="true">🎬</span>
+          <b>剧情短片</b>
+          <span>单集 8—25 分钟，完整叙事</span>
+          <span class="cat-n">620 条</span>
+        </a>
+        <a class="cat-item" href="#featured">
+          <span class="cat-icon" aria-hidden="true">🎙️</span>
+          <b>访谈对谈</b>
+          <span>素人 / 创作者面对面</span>
+          <span class="cat-n">310 条</span>
+        </a>
+        <a class="cat-item" href="#featured">
+          <span class="cat-icon" aria-hidden="true">✂️</span>
+          <b>剪辑实验</b>
+          <span>节奏、结构与镜头语言</span>
+          <span class="cat-n">265 条</span>
+        </a>
+        <a class="cat-item" href="#featured">
+          <span class="cat-icon" aria-hidden="true">🎧</span>
+          <b>声音剧场</b>
+          <span>旁白与音效驱动</span>
+          <span class="cat-n">198 条</span>
+        </a>
+        <a class="cat-item" href="#featured">
+          <span class="cat-icon" aria-hidden="true">📷</span>
+          <b>幕后记录</b>
+          <span>拍摄花絮与创作复盘</span>
+          <span class="cat-n">174 条</span>
+        </a>
+        <a class="cat-item" href="#featured">
+          <span class="cat-icon" aria-hidden="true">📱</span>
+          <b>素人投稿</b>
+          <span>手机拍摄，新人友好</span>
+          <span class="cat-n">402 条</span>
+        </a>
+        <a class="cat-item" href="#featured">
+          <span class="cat-icon" aria-hidden="true">📚</span>
+          <b>系列长番</b>
+          <span>分季更新，人物持续</span>
+          <span class="cat-n">156 条</span>
+        </a>
+        <a class="cat-item" href="#featured">
+          <span class="cat-icon" aria-hidden="true">🎞️</span>
+          <b>类型混剪</b>
+          <span>主题重排，节奏优先</span>
+          <span class="cat-n">288 条</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. 深度解析 -->
+    <section class="section" id="deep">
+      <div class="sec-head">
+        <h2>深度解析</h2>
+        <span class="sec-sub">类型差异与判断维度</span>
+      </div>
+      <div class="deep-read">
+        <h3>剧情短片与系列长番：时间投入完全不同</h3>
+        <p>
+          这两类最容易被混为一谈，但消费方式差别很大。<strong>剧情短片</strong>通常单集讲完一个完整故事，8—25 分钟，人物不必记住，适合碎片时间；<strong>系列长番</strong>则依赖人物关系的持续积累，第一季埋的线可能在第二季才回收，中途跳集容易看不懂。判断标准很简单：如果你只想在睡前看一段，选短片；如果你愿意连续几周追同一个世界，选长番。
+        </p>
+        <p>
+          值得注意的是，长番的「更新节奏」本身就是筛选条件。周更的系列需要你保持记忆，双周更或月更的则更适合慢节奏观众，但代价是情绪连续性会被打断。合租日常第二季定档 12 月 12 日、首更两集，就是典型的「先给足信息再进入周更」策略。
+        </p>
+
+        <h3>声音剧场：画面退场后，什么在起作用</h3>
+        <p>
+          声音剧场的核心不是「没有画面」，而是<strong>用听觉建立空间感</strong>。低语档案的每一集都围绕一个具体场景展开——雨夜便利店、凌晨洗衣房——环境音先铺底，第一人称叙述再进入，听众需要自己补完画面。这类内容对注意力要求反而更高：走神十秒，可能就漏掉一个关键线索。
+        </p>
+        <ul>
+          <li><b>适合场景：</b>通勤、睡前、做重复性家务时，不需要盯屏幕。</li>
+          <li><b>不适合场景：</b>需要同时处理复杂任务时，叙述线索会断。</li>
+          <li><b>判断质量：</b>听前 3 分钟能否建立清晰空间，音效是否服务叙事而非炫技。</li>
+        </ul>
+
+        <h3>剪辑实验与类型混剪：两种不同的「重排」</h3>
+        <p>
+          <strong>剪辑实验</strong>强调方法本身，比如夜谈剪辑室用同一段素材做三种剪法，观众看的是「同素材不同结果」的对比；<strong>类型混剪</strong>强调主题统一，把不同来源的片段按色调、节奏或情绪串成一条线，观众看的是整体氛围。前者偏教学与思辨，后者偏观赏与情绪。第一次接触这个方向，建议从混剪入手，门槛低、单集完整；等对镜头语言产生兴趣，再看剪辑实验会更有收获。
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. 消费路径 -->
+    <section class="section" id="guide">
+      <div class="sec-head">
+        <h2>体验指南</h2>
+        <span class="sec-sub">先看什么、怎么判断值不值得投入</span>
+      </div>
+      <div class="path-steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h4>先定时间预算</h4>
+          <p>15 分钟以内选声音剧场或单集混剪；半小时左右选剧情短片；愿意连续追几周再考虑系列长番。时间预算决定了你该进入哪个分类。</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h4>看前三分钟密度</h4>
+          <p>短片和混剪的前三分钟基本决定了节奏基调。如果前三分钟信息密度过低、只有空镜铺陈，通常意味着成片节奏偏慢，可以据此决定是否继续。</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h4>比较同类条目</h4>
+          <p>同类型至少看两条再下判断。比如声音剧场，低语档案偏沉浸、创作者访谈偏幕后，两者评价标准不同，混着比容易得出错误结论。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="section" id="faq">
+      <div class="sec-head">
+        <h2>常见问答</h2>
+        <span class="sec-sub">关于类型与观看的具体问题</span>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>系列长番一般多久更新一次？</summary>
+          <div class="faq-a">多数系列长番采用周更，单集 15—30 分钟；部分制作周期长的会改为双周更或月更。判断方法很简单：看条目页标注的更新频率，周更系列适合能保持记忆的观众，月更系列更适合慢节奏追看。</div>
+        </details>
+        <details>
+          <summary>剧情短片和类型混剪有什么区别？</summary>
+          <div class="faq-a">剧情短片有完整叙事，人物、冲突、结局都在单集内完成；类型混剪没有原创叙事，是把已有片段按主题或节奏重新编排。前者看故事，后者看氛围与剪辑手法，消费预期完全不同。</div>
+        </details>
+        <details>
+          <summary>第一次接触这个方向，从哪个条目开始看比较好？</summary>
+          <div class="faq-a">建议从单集混剪「类型混剪 · 城市夜行」入手，22 分钟、结构清晰、不依赖前情；如果偏好听而非看，可以先试低语档案第 12 号《雨夜便利店》，15 分钟独立成篇。</div>
+        </details>
+        <details>
+          <summary>声音剧场没有画面，怎么判断质量好坏？</summary>
+          <div class="faq-a">主要看三点：前 3 分钟能否建立清晰空间感、音效是否服务叙事而非单纯炫技、叙述者语速与信息密度是否匹配。满足这三点基本可看，缺一项则容易中途出戏。</div>
+        </details>
+        <details>
+          <summary>素人投稿的审核标准通常是什么？</summary>
+          <div class="faq-a">目前主要看完整度、原创性与表达清晰度，设备不设门槛，手机拍摄同样可以入选。审核周期已由 7 天缩短至 4 天，未通过会给出具体修改建议，可二次提交。</div>
+        </details>
+        <details>
+          <summary>剪辑实验类内容适合完全没有基础的人看吗？</summary>
+          <div class="faq-a">可以看，但建议先看混剪建立对镜头节奏的直觉，再看剪辑实验会更容易理解「为什么这样剪」。夜谈剪辑室每集附有简短解说，即使没有剪辑经验也能跟上思路。</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 8. 用户评论 -->
+    <section class="section" id="comments">
+      <div class="sec-head">
+        <h2>社区评论</h2>
+        <span class="sec-sub">来自观众的 14 条真实反馈</span>
+      </div>
+      <div class="comment-grid">
+        <div class="comment"><div class="avatar" style="background:linear-gradient(135deg,#b06bff,#7a3fd1)">夜</div><div class="c-body"><div class="c-name">夜行灯 <span class="c-time">2 小时前</span></div><div class="c-text">夜谈剪辑室 EP06 那个交叉剪辑真的值得反复看，同一段素材三种时间线，第一次意识到剪辑能改变叙事因果。</div></div></div>
+        <div class="comment"><div class="avatar" style="background:linear-gradient(135deg,#ff5c9d,#c23a72)">低</div><div class="c-body"><div class="c-name">低语听众 <span class="c-time">4 小时前</span></div><div class="c-text">低语档案第 12 号《雨夜便利店》听完起鸡皮疙瘩，环境音层次做得很细，建议戴耳机。</div></div></div>
+        <div class="comment"><div class="avatar" style="background:linear-gradient(135deg,#33e0c8,#1a9c8a)">阿</div><div class="c-body"><div class="c-name">阿七本人 <span class="c-time">6 小时前</span></div><div class="c-text">作为被访谈的那期嘉宾说一句，深夜对谈录没剪掉我说错的部分，这点挺难得的。</div></div></div>
+        <div class="comment"><div class="avatar" style="background:linear-gradient(135deg,#ffc861,#d99a2b)">剪</div><div class="c-body"><div class="c-name">剪辑新手小林 <span class="c-time">8 小时前</span></div><div class="c-text">幕后记录那 6 集对刚学剪辑的人太友好了，尤其是三次推翻重剪的决策现场，比教程有用。</div></div></div>
+        <div class="comment"><div class="avatar" style="background:linear-gradient(135deg,#8a7dff,#5446c9)">城</div><div class="c-body"><div class="c-name">城市夜归人 <span class="c-time">10 小时前</span></div><div class="c-text">城市夜行混剪续篇「清晨线」节奏比正篇慢一点，个人更喜欢正篇，但补完日出的收尾很舒服。</div></div></div>
+        <div class="comment"><div class="avatar" style="background:linear-gradient(135deg,#ff8a3d,#c25a1a)">合</div><div class="c-body"><div class="c-name">合租观察员 <span class="c-time">12 小时前</span></div><div class="c-text">合租日常第二季定档 12 月 12 日，等了大半年，希望别换主演。</div></div></div>
+        <div class="comment"><div class="avatar" style="background:linear-gradient(135deg,#b06bff,#7a3fd1)">声</div><div class="c-body"><div class="c-name">声音控小周 <span class="c-time">14 小时前</span></div><div class="c-text">声音剧场整体质量参差，低语档案是上游，有些投稿类的声音作品收音很糟，希望分类里能标一下制作水准。</div></div></div>
+        <div class="comment"><div class="avatar" style="background:linear-gradient(135deg,#ff5c9d,#c23a72)">投</div><div class="c-body"><div class="c-name">投稿三次的人 <span class="c-time">16 小时前</span></div><div class="c-text">审核从 7 天缩到 4 天确实快很多，第二次投稿给了具体修改意见，比直接拒稿舒服。</div></div></div>
+        <div class="comment"><div class="avatar" style="background:linear-gradient(135deg,#33e0c8,#1a9c8a)">深</div><div class="c-body"><div class="c-name">深夜不睡协会 <span class="c-time">18 小时前</span></div><div class="c-text">深夜对谈录 EP22 聊镜头不适那段挺真实，很多素人创作者都有这个阶段。</div></div></div>
+        <div class="comment"><div class="avatar" style="background:linear-gradient(135deg,#ffc861,#d99a2b)">类</div><div class="c-body"><div class="c-name">类型片爱好者 <span class="c-time">20 小时前</span></div><div class="c-text">混剪区和剪辑实验区建议分开推荐，前者是看氛围，后者是学方法，混在一起容易点错。</div></div></div>
+        <div class="comment"><div class="avatar" style="background:linear-gradient(135deg,#8a7dff,#5446c9)">幕</div><div class="c-body"><div class="c-name">幕后好奇者 <span class="c-time">22 小时前</span></div><div class="c-text">幕后记录最后那集的分镜表如果能直接下载就更好了，现在只有说明。</div></div></div>
+        <div class="comment"><div class="avatar" style="background:linear-gradient(135deg,#ff8a3d,#c25a1a)">慢</div><div class="c-body"><div class="c-name">慢节奏观众 <span class="c-time">1 天前</span></div><div class="c-text">月更的长番虽然等得久，但每次更新信息量都足，比周更注水强。</div></div></div>
+        <div class="comment"><div class="avatar" style="background:linear-gradient(135deg,#b06bff,#7a3fd1)">新</div><div class="c-body"><div class="c-name">新人小鹿 <span class="c-time">1 天前</span></div><div class="c-text">作为完全没接触过的新人，城市夜行确实是最好的入门，22 分钟一口气看完不累。</div></div></div>
+        <div class="comment"><div class="avatar" style="background:linear-gradient(135deg,#ff5c9d,#c23a72)">客</div><div class="c-body"><div class="c-name">客串观众 <span class="c-time">1 天前</span></div><div class="c-text">中肯说一句，部分投稿作品完成度还是偏低，精选区把关可以再严一点，但也理解新人需要机会。</div></div></div>
+      </div>
+    </section>
+
+    <!-- 9. 相关资讯 -->
+    <section class="section" id="news">
+      <div class="sec-head">
+        <h2>相关资讯</h2>
+        <span class="sec-sub">近期条目与规则动态</span>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/zixun-yetan07/600/400" width="600" height="400" loading="lazy" alt="夜谈剪辑室第4季更新资讯配图">
+          <div class="n-body">
+            <div class="n-date">2026-12-03</div>
+            <h4>夜谈剪辑室第 4 季 EP06 上线，附 8 分钟幕后解说</h4>
+            <p>本集用交叉剪辑重排时间线，制作组同步放出素材对照版，方便观众比较三种剪法的差异。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/zixun-tougao08/600/400" width="600" height="400" loading="lazy" alt="素人投稿审核周期调整资讯配图">
+          <div class="n-body">
+            <div class="n-date">2026-12-01</div>
+            <h4>素人投稿审核周期缩短至 4 天，新增二次修改通道</h4>
+            <p>未通过审核的投稿会收到具体修改建议，创作者可在 7 天内提交修订版本，无需重新排队。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/zixun-diyu09/600/400" width="600" height="400" loading="lazy" alt="低语档案番外篇上线资讯配图">
+          <div class="n-body">
+            <div class="n-date">2026-11-29</div>
+            <h4>低语档案推出第 19 号番外《凌晨三点的洗衣房》</h4>
+            <p>单集 14 分钟，延续第一人称叙述与环境音铺底的做法，场景从便利店转向自助洗衣房。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/zixun-fenlei10/600/400" width="600" height="400" loading="lazy" alt="分类索引扩展资讯配图">
+          <div class="n-body">
+            <div class="n-date">2026-11-27</div>
+            <h4>分类索引扩展至 9 个方向，新增「创作者访谈」</h4>
+            <p>新分类收录 143 条内容，支持按更新频率与单集时长筛选，首期对话低语档案主创。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/zixun-hezu11/600/400" width="600" height="400" loading="lazy" alt="合租日常第二季定档资讯配图">
+          <div class="n-body">
+            <div class="n-date">2026-11-25</div>
+            <h4>合租日常第二季定档 12 月 12 日，首更两集</h4>
+            <p>人物关系承接第一季结尾，制作组表示本季会减少单元剧结构，转向连续叙事。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/zixun-hunjian12/600/400" width="600" height="400" loading="lazy" alt="城市夜行混剪续篇资讯配图">
+          <div class="n-body">
+            <div class="n-date">2026-11-23</div>
+            <h4>城市夜行混剪续篇「清晨线」补完日出段落</h4>
+            <p>续篇延续正篇的色调逻辑，从凌晨三点推进到日出，节奏比正篇略慢，收尾更完整。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 10. 相关推荐 -->
+    <section class="section" id="recommend">
+      <div class="sec-head">
+        <h2>相关推荐</h2>
+        <span class="sec-sub">延伸方向与具体条目</span>
+      </div>
+      <div class="tag-index">
+        <a href="#featured" class="hot">夜谈剪辑室 · 三种剪法对照</a>
+        <a href="#featured">低语档案 · 12 号雨夜便利店</a>
+        <a href="#featured">深夜对谈录 · EP22 阿七</a>
+        <a href="#featured">城市夜行 · 清晨线续篇</a>
+        <a href="#featured">幕后记录 · 分镜表复盘</a>
+        <a href="#featured">合租日常 · 第二季预告</a>
+        <a href="#featured">素人投稿 · 手机拍摄入门</a>
+        <a href="#faq">声音剧场 · 收音质量判断</a>
+        <a href="#deep">剪辑实验 · 交叉剪辑原理</a>
+      </div>
+    </section>
+
+    <!-- 11. 热门榜单 -->
+    <section class="section" id="rank">
+      <div class="sec-head">
+        <h2>热门榜单</h2>
+        <span class="sec-sub">近 7 天社区热度 TOP10</span>
+      </div>
+      <div class="rank-list">
+        <div class="rank-item"><span class="rank-no">1</span><span class="r-name">夜谈剪辑室 · 第 4 季 EP06</span><span class="r-type">剪辑实验</span><span class="r-score">98.4</span></div>
+        <div class="rank-item"><span class="rank-no">2</span><span class="r-name">低语档案 · 第 12 号雨夜便利店</span><span class="r-type">声音剧场</span><span class="r-score">96.1</span></div>
+        <div class="rank-item"><span class="rank-no">3</span><span class="r-name">深夜对谈录 · EP22 阿七</span><span class="r-type">访谈对谈</span><span class="r-score">94.8</span></div>
+        <div class="rank-item"><span class="rank-no">4</span><span class="r-name">类型混剪 · 城市夜行</span><span class="r-type">类型混剪</span><span class="r-score">92.3</span></div>
+        <div class="rank-item"><span class="rank-no">5</span><span class="r-name">幕后记录 · 一场短片的诞生</span><span class="r-type">幕后记录</span><span class="r-score">90.7</span></div>
+        <div class="rank-item"><span class="rank-no">6</span><span class="r-name">素人投稿精选 · 第 9 期</span><span class="r-type">素人投稿</span><span class="r-score">88.9</span></div>
+        <div class="rank-item"><span class="rank-no">7</span><span class="r-name">低语档案 · 第 19 号洗衣房</span><span class="r-type">声音剧场</span><span class="r-score">87.5</span></div>
+        <div class="rank-item"><span class="rank-no">8</span><span class="r-name">城市夜行 · 清晨线续篇</span><span class="r-type">类型混剪</span><span class="r-score">85.2</span></div>
+        <div class="rank-item"><span class="rank-no">9</span><span class="r-name">创作者访谈 · 低语档案主创</span><span class="r-type">创作者访谈</span><span class="r-score">83.6</span></div>
+        <div class="rank-item"><span class="rank-no">10</span><span class="r-name">合租日常 · 第二季预告</span><span class="r-type">系列长番</span><span class="r-score">81.4</span></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 右栏辅助 -->
+  <aside class="col-right" aria-label="辅助信息">
+    <div class="panel aside-card">
+      <div class="panel-title">本周热榜</div>
+      <div class="hot-list">
+        <div class="hot-item"><span class="h-no">01</span><div class="h-info"><div class="h-name">夜谈剪辑室 EP06</div><div class="h-meta">剪辑实验 · 98.4</div></div></div>
+        <div class="hot-item"><span class="h-no">02</span><div class="h-info"><div class="h-name">低语档案 12 号</div><div class="h-meta">声音剧场 · 96.1</div></div></div>
+        <div class="hot-item"><span class="h-no">03</span><div class="h-info"><div class="h-name">深夜对谈录 EP22</div><div class="h-meta">访谈对谈 · 94.8</div></div></div>
+        <div class="hot-item"><span class="h-no">04</span><div class="h-info"><div class="h-name">城市夜行混剪</div><div class="h-meta">类型混剪 · 92.3</div></div></div>
+        <div class="hot-item"><span class="h-no">05</span><div class="h-info"><div class="h-name">幕后记录终集</div><div class="h-meta">幕后记录 · 90.7</div></div></div>
+      </div>
+    </div>
+
+    <div class="panel aside-card">
+      <div class="panel-title">近期时间线</div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-date">12-03</div><div class="tl-text">夜谈剪辑室 EP06 上线</div></div>
+        <div class="tl-item"><div class="tl-date">12-01</div><div class="tl-text">投稿审核周期缩短至 4 天</div></div>
+        <div class="tl-item"><div class="tl-date">11-29</div><div class="tl-text">低语档案番外上线</div></div>
+        <div class="tl-item"><div class="tl-date">11-27</div><div class="tl-text">分类扩展至 9 个方向</div></div>
+        <div class="tl-item"><div class="tl-date">11-25</div><div class="tl-text">合租日常第二季定档</div></div>
+      </div>
+    </div>
+
+    <div class="panel aside-card">
+      <div class="notice-mini">
+        <b>投稿提示：</b>素人投稿窗口每周开放，手机拍摄同样可入选，审核 4 天内反馈，未通过可修订后重新提交。
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<!-- 页尾 -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-text">淫乱大杂</span>
+        <p>成人向多元视频内容的频道导航与分类索引，聚集剧情短片、声音剧场、剪辑实验与素人投稿，持续记录创作者社区的更新节奏。</p>
+      </div>
+      <div class="footer-col">
+        <h4>内容分类</h4>
+        <ul>
+          <li><a href="#categories">剧情短片</a></li>
+          <li><a href="#categories">访谈对谈</a></li>
+          <li><a href="#categories">剪辑实验</a></li>
+          <li><a href="#categories">声音剧场</a></li>
+          <li><a href="#categories">素人投稿</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>浏览入口</h4>
+        <ul>
+          <li><a href="#featured">精选内容</a></li>
+          <li><a href="#updates">最新动态</a></li>
+          <li><a href="#rank">热门榜单</a></li>
+          <li><a href="#recommend">相关推荐</a></li>
+          <li><a href="#news">相关资讯</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>社区与帮助</h4>
+        <ul>
+          <li><a href="#guide">体验指南</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#comments">社区评论</a></li>
+          <li><a href="#overview">领域概览</a></li>
+          <li><a href="#deep">深度解析</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="legal">
+        <b>内容说明：</b>本页条目名称、评分、热度与更新时间为示例数据，用于展示内容组织方式；实际条目以平台发布为准。本站面向成年用户，请遵守所在地法律法规，理性安排观看时间。
+      </div>
+      <div>© 2026 淫乱大杂 · 频道导航与内容索引</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端菜单 */
+  var toggle = document.getElementById('menuToggle');
+  var nav = document.getElementById('mainNav');
+  if(toggle && nav){
+    toggle.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A'){
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  /* 本地搜索：筛选精选卡片 */
+  var input = document.getElementById('siteSearch');
+  var grid = document.getElementById('featuredGrid');
+  var noResult = document.getElementById('featuredNoResult');
+
+  if(input && grid){
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+    input.addEventListener('input', function(){
+      var q = input.value.trim().toLowerCase();
+      var visible = 0;
+      cards.forEach(function(card){
+        var text = card.textContent.toLowerCase();
+        var match = q === '' || text.indexOf(q) !== -1;
+        card.style.display = match ? '' : 'none';
+        if(match) visible++;
+      });
+      if(noResult){
+        noResult.classList.toggle('show', visible === 0);
+      }
+      /* 有搜索时把视线引导到精选区 */
+      if(q !== '' && visible > 0){
+        var featured = document.getElementById('featured');
+        if(featured){
+          var top = featured.getBoundingClientRect().top + window.pageYOffset - 110;
+          if(Math.abs(window.pageYOffset - top) > 200){
+            window.scrollTo({top: top, behavior:'smooth'});
+          }
+        }
+      }
+    });
+    input.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){
+        input.value = '';
+        input.dispatchEvent(new Event('input'));
+      }
+    });
+  }
+})();
+</script>
+</body>
+              </html>
